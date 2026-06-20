@@ -1,0 +1,1 @@
+{"mappings":"AAEA","sources":["src/assets/styles/reset.scss"],"sourcesContent":["$bg: #0e1116;\r\n\r\nbody {\r\n  margin: 0;\r\n  background: $bg;\r\n  color: #fff;\r\n  font-family: system-ui, sans-serif;\r\n}\r\n"],"names":[],"version":3,"file":"github-install.aa436662.css.map","sourceRoot":"/__parcel_source_root/"}

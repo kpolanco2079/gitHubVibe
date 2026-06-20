@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Tutorial Transcript&colon; 2 - Git and GitHub Setup &lpar;You Explain&comma; I Do&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+/* From extension bierner.markdown-checkbox */
+.contains-task-list {
+    padding-left: 0;
+}
+
+.contains-task-list li {
+    margin-left: 24px;
+}
+
+.contains-task-list .task-list-item {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+}
+
+.contains-task-list .contains-task-list {
+    padding-left: 20px;
+} 
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="tutorial-transcript-2---git-and-github-setup-you-explain-i-do">Tutorial Transcript: 2 - Git and GitHub Setup (You Explain, I Do)</h1>
+<blockquote>
+<p>Introduction: In this video, we install Git, connect GitHub, and configure a clean default workflow for daily commits.
+Scope: Windows setup, identity config, auth check, first commit flow, and sync verification using ahead/behind status.</p>
+</blockquote>
+<hr>
+<h2 id="on-screen-title">On-Screen Title</h2>
+<p>&quot;2. Git and GitHub Setup&quot;</p>
+<hr>
+<h2 id="you-explain--i-do-script">You Explain / I Do Script</h2>
+<h3 id="000---012-explain">[0:00 - 0:12] Explain</h3>
+<blockquote>
+<p>We are setting up Git and GitHub once, then validating with deterministic checks so every future push is predictable.</p>
+</blockquote>
+<h3 id="012---105-i-do---create-github-account-required-first">[0:12 - 1:05] I Do - Create GitHub account (required first)</h3>
+<ol>
+<li>Open <a href="https://github.com/signup">https://github.com/signup</a> in the browser.</li>
+<li>Enter a valid email you can access now.</li>
+<li>Create a strong password and store it in your password manager.</li>
+<li>Choose a GitHub username you want visible on commits and profile URL.</li>
+<li>Complete the email verification code when GitHub prompts.</li>
+<li>Finish onboarding, then confirm you can open your profile page.</li>
+<li>In GitHub settings, enable two-factor authentication for account security.</li>
+</ol>
+<p>Line-by-line notes:</p>
+<ol>
+<li>Signup must be completed before terminal authentication can succeed.</li>
+<li>Use the same email you plan to use in git config when possible.</li>
+<li>Username becomes part of your public GitHub identity.</li>
+<li>Verification step proves account ownership and unlocks full access.</li>
+<li>Two-factor auth reduces account takeover risk.</li>
+</ol>
+<p><strong>Side note (terminology):</strong> Authentication is proving who you are. Authorization is what that identity is allowed to do.</p>
+<p>Research terms</p>
+<ul>
+<li>github signup verification</li>
+<li>github two-factor authentication setup</li>
+<li>github username best practices</li>
+</ul>
+<h3 id="105---200-i-do">[1:05 - 2:00] I Do</h3>
+<pre><code class="language-bash">winget install --<span class="hljs-built_in">id</span> Git.Git -e --<span class="hljs-built_in">source</span> winget
+git --version
+git config --global user.name <span class="hljs-string">&quot;Your Name&quot;</span>
+git config --global user.email <span class="hljs-string">&quot;you@example.com&quot;</span>
+git config --global init.defaultBranch main
+git config --global pull.rebase <span class="hljs-literal">false</span>
+git config --global core.autocrlf <span class="hljs-literal">true</span>
+git config --global --list
+</code></pre>
+<p>Line-by-line notes:</p>
+<ol>
+<li>
+<p>Install Git from the official Windows package source.</p>
+</li>
+<li>
+<p>Confirm Git is available in PATH.</p>
+</li>
+<li>
+<p>Set commit author name used in history.</p>
+<ul>
+<li><strong>How it works:</strong> This command writes your display name into Git's global configuration file, so new commits use that identity by default. It affects author metadata, not your GitHub password or account login. Think of it as your commit signature label.</li>
+<li><strong>In <code>2-git-and-github-setup-transcript.md</code>:</strong></li>
+</ul>
+<pre><code class="language-bash">git config --global user.name <span class="hljs-string">&quot;Your Name&quot;</span>   <span class="hljs-comment"># intent: set machine-wide commit author display name</span>
+git config --global --list                    <span class="hljs-comment"># intent: verify the value was saved correctly</span>
+</code></pre>
+<ul>
+<li><strong>Used like this on <code>portfolio-cleanroom-workspace</code>:</strong></li>
+</ul>
+<pre><code class="language-bash"><span class="hljs-built_in">cd</span> C:\program__exe\vibe-coding-upwards\portfolio-cleanroom-workspace
+git add .
+git commit -m <span class="hljs-string">&quot;Add Git/GitHub setup transcript&quot;</span>
+git <span class="hljs-built_in">log</span> --oneline --decorate -n 1
+</code></pre>
+<ul>
+<li><strong>Why (this choice)?</strong> Setting <code>user.name</code> globally once is faster and more consistent than repeating identity setup in every repo. It reduces accidental author mismatch and keeps commit history readable across all projects on your machine.</li>
+<li><strong>Side note (terminology):</strong> <code>author</code> is who originally made the change. <code>committer</code> is who actually created the commit object. In most solo workflows they are the same person.</li>
+<li><strong>Phrasing on camera (<code>user.name</code>):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Phrasing</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;This sets Git's global <code>user.name</code> config key for commit author metadata.&quot;</td>
+<td>✅ Spec-accurate</td>
+</tr>
+<tr>
+<td>&quot;We're defining the default author label this workstation stamps on commits.&quot;</td>
+<td>✅ Design-system / role-based language</td>
+</tr>
+<tr>
+<td>&quot;Think of this as putting your name tag on every commit from this machine.&quot;</td>
+<td>✅ Viewer-friendly metaphor / intent-driven language</td>
+</tr>
+<tr>
+<td>&quot;This links Git directly to your GitHub account login.&quot;</td>
+<td>⚠️ Misleading: login/auth is separate from commit metadata</td>
+</tr>
+<tr>
+<td>&quot;This changes the repository branch owner.&quot;</td>
+<td>⚠️ Incorrect concept: branch ownership is unrelated</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Note: <code>git config --global user.name</code> does not authenticate you to GitHub; <code>gh auth login</code> or credential setup handles authentication.</p>
+</blockquote>
+</li>
+<li>
+<p>Set commit author email that should match GitHub.</p>
+</li>
+<li>
+<p>Make new repos default to the main branch name.</p>
+</li>
+<li>
+<p>Keep pull behavior merge-based for beginner-friendly conflict flow.</p>
+</li>
+<li>
+<p>Normalize line endings for Windows workstations.</p>
+</li>
+<li>
+<p>Print all global config values for proof.</p>
+</li>
+</ol>
+<p><strong>Side note (terminology):</strong> Global config applies to your whole machine. Local config applies only inside one repository and overrides global when both exist.</p>
+<p>Research terms</p>
+<ul>
+<li>git global vs local config</li>
+<li>git core.autocrlf windows</li>
+<li>git pull merge vs rebase</li>
+</ul>
+<h3 id="200---320-i-do---save-and-verify">[2:00 - 3:20] I Do - Save and verify</h3>
+<pre><code class="language-bash">winget install --<span class="hljs-built_in">id</span> GitHub.cli -e --<span class="hljs-built_in">source</span> winget
+gh --version
+gh auth login
+<span class="hljs-built_in">cd</span> C:\program__exe\vibe-coding-upwards\portfolio-cleanroom-workspace
+git status -sb
+git <span class="hljs-built_in">log</span> --oneline --decorate -n 5
+git add .
+git commit -m <span class="hljs-string">&quot;Add Git/GitHub setup transcript&quot;</span>
+git status -sb
+git push -u origin main
+git status -sb
+git <span class="hljs-built_in">log</span> --oneline --decorate -n 5
+</code></pre>
+<p>Verification checklist</p>
+<ol>
+<li>Confirm gh installs and opens GitHub auth flow.</li>
+<li>Confirm repository path is correct before staging.</li>
+<li>Confirm commit succeeds with a new SHA.</li>
+<li>Confirm push completes without rejection.</li>
+<li>Confirm no ahead/behind marker remains after push.</li>
+<li>Confirm HEAD and origin/main point to the same commit.</li>
+</ol>
+<p>Console examples (DevTools Console)</p>
+<pre><code class="language-bash"><span class="hljs-comment"># Before push (example)</span>
+<span class="hljs-comment">## main...origin/main [ahead 3]</span>
+
+<span class="hljs-comment"># After push (example)</span>
+<span class="hljs-comment">## main...origin/main</span>
+
+<span class="hljs-comment"># Fast branch + commit proof</span>
+git status -sb
+git <span class="hljs-built_in">log</span> --oneline --decorate -n 5
+</code></pre>
+<p>Console line-by-line notes</p>
+<ol>
+<li>Ahead marker means local commits exist but are not on remote yet.</li>
+<li>Empty ahead/behind marker means local and remote are aligned.</li>
+<li>Decorated log proves whether HEAD and origin/main share the same SHA.</li>
+</ol>
+<h3 id="320---335-explain">[3:20 - 3:35] Explain</h3>
+<blockquote>
+<p>If status shows main...origin/main with no markers, your sync is done and your GitHub history is now the source of truth.</p>
+</blockquote>
+<hr>
+<h2 id="on-screen-text-overlays-one-per-beat">On-Screen Text Overlays (one per beat)</h2>
+<ol>
+<li>&quot;Create GitHub account first&quot;</li>
+<li>&quot;Install Git and verify version&quot;</li>
+<li>&quot;Set identity and default branch&quot;</li>
+<li>&quot;Install GitHub CLI and login&quot;</li>
+<li>&quot;Stage and commit safely&quot;</li>
+<li>&quot;Push to origin/main&quot;</li>
+<li>&quot;Verify ahead/behind is clean&quot;</li>
+</ol>
+<hr>
+<h2 id="key-concepts-one-liners">Key Concepts (one-liners)</h2>
+<ul>
+<li>Git: local version history system.</li>
+<li>GitHub: remote host for sharing and backup.</li>
+<li>Account verification: proving ownership of your GitHub email/account.</li>
+<li>Global config: machine-wide Git defaults.</li>
+<li>Commit SHA: unique ID for an exact snapshot.</li>
+<li>Ahead/behind status: local vs remote commit difference.</li>
+<li>Sync success: local and origin/main point to the same commit.</li>
+</ul>
+
+            
+            
+        </body>
+        </html>

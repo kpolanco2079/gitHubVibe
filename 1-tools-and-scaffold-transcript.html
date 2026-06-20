@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Tutorial Transcript&colon; 1 &mdash; Tools &amp; Scaffold &lpar;You Explain&comma; I Do&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+/* From extension bierner.markdown-checkbox */
+.contains-task-list {
+    padding-left: 0;
+}
+
+.contains-task-list li {
+    margin-left: 24px;
+}
+
+.contains-task-list .task-list-item {
+    list-style: none;
+    padding-left: 0;
+    margin-left: 0;
+}
+
+.contains-task-list .contains-task-list {
+    padding-left: 20px;
+} 
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="tutorial-transcript-1--tools--scaffold-you-explain-i-do">Tutorial Transcript: 1 — Tools &amp; Scaffold (You Explain, I Do)</h1>
+<blockquote>
+<p>Introduction: In this short video, we scaffold our project directly inside the existing working directory (<code>C:\program__exe\github-install\</code>) so the tutorial transcripts and the code we build live side-by-side in one repo.
+Flow: tools first, then HTML, then SCSS, then JS.</p>
+</blockquote>
+<blockquote>
+<p><strong>Project structure decision:</strong> We are NOT creating a nested project subfolder. The numeric-prefixed transcripts (<code>1-…md</code>, <code>2-…md</code>) act as in-repo documentation; the project source goes under <code>src/</code> at the same level. Build artifacts (<code>node_modules/</code>, <code>.parcel-cache/</code>, <code>dist/</code>) will be ignored by Git in the next transcript.</p>
+</blockquote>
+<hr>
+<h2 id="on-screen-title">On-Screen Title</h2>
+<p><strong>&quot;1. Tools and Scaffold&quot;</strong></p>
+<hr>
+<h2 id="you-explain--i-do-script">You Explain / I Do Script</h2>
+<h3 id="000---008-explain">[0:00 - 0:08] Explain</h3>
+<blockquote>
+<p>We are not creating a separate nested project folder. The tutorial transcripts already live in <code>github-install/</code>, so we treat that directory as our project root and install everything alongside the lesson files.</p>
+</blockquote>
+<h3 id="008---022-i-do--move-into-the-project-root">[0:08 - 0:22] I Do — Move into the project root</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">cd</span> C:\program__exe\github-install\
+<span class="hljs-built_in">dir</span>
+</code></pre>
+<hr>
+<blockquote>
+<p>📖 Expand It — <code>cd C:\program__exe\github-install\</code> then <code>dir</code></p>
+</blockquote>
+<ul>
+<li>
+<p><code>cd C:\program__exe\github-install\</code> followed by <code>dir</code></p>
+<ul>
+<li>
+<p><strong>How it works:</strong> <code>cd</code> reassigns the shell's <em>current working directory</em> to the absolute path you give it; every command after that runs as if you opened a new terminal already inside that folder. <code>dir</code> then prints the contents of that directory so you can visually confirm you landed in the right place before running any destructive or generative commands (like <code>npm init</code>).</p>
+</li>
+<li>
+<p><strong>In <code>1-tools-and-scaffold-transcript.md</code>:</strong></p>
+<pre><code class="language-bash"><span class="hljs-built_in">cd</span> C:\program__exe\github-install\   <span class="hljs-comment"># set the shell&#x27;s working directory to the project root</span>
+<span class="hljs-built_in">dir</span>                                   <span class="hljs-comment"># list contents to verify the transcript .md files are present</span>
+</code></pre>
+</li>
+<li>
+<p><strong>Used like this on the terminal session:</strong> Every subsequent beat in this transcript (<code>npm init -y</code>, <code>npm install ...</code>, <code>mkdir src</code>) assumes the prompt shows <code>PS C:\program__exe\github-install&gt;</code>. If <code>dir</code> doesn't list <code>1-tools-and-scaffold-transcript.md</code>, you're in the wrong folder and every later command will scaffold into the wrong place.</p>
+</li>
+<li>
+<p><strong>Why (this choice)?</strong> Anchoring the working directory with an <em>absolute path</em> (drive letter + full path) is deterministic — it works no matter which folder the terminal opened in. A relative <code>cd ..\github-install</code> would silently fail or land in the wrong parent if the terminal started somewhere unexpected. Following the <code>cd</code> immediately with <code>dir</code> is a one-second sanity check that costs nothing and prevents whole categories of &quot;why is <code>package.json</code> in my Downloads folder?&quot; mistakes.</p>
+</li>
+<li>
+<p><strong>Side note (terminology):</strong> <code>dir</code> in PowerShell is an <em>alias</em> for the <code>Get-ChildItem</code> cmdlet, not a separate Windows program. In <code>cmd.exe</code>, <code>dir</code> is a true built-in. Both produce a directory listing, but their output formats differ slightly.</p>
+</li>
+<li>
+<p><strong>Side note (path syntax):</strong> The trailing backslash on <code>github-install\</code> is optional — PowerShell normalizes it. We include it on camera to make it obvious that the target is a <em>folder</em>, not a file.</p>
+</li>
+<li>
+<p><strong>Side note (placement):</strong> This beat must run <em>before</em> <code>npm init -y</code>. If you forget the <code>cd</code>, <code>npm init</code> will create <code>package.json</code> in whatever folder the terminal opened in (often <code>C:\Users\&lt;you&gt;</code> or the VS Code workspace root), and your scaffold will fragment across two locations.</p>
+</li>
+<li>
+<p><strong>Phrasing on camera (<code>cd</code> + <code>dir</code>):</strong></p>
+</li>
+<li>
+<p>Phrasing Verdict, Matrix Best Practices Table</p>
+<table>
+<thead>
+<tr>
+<th>Phrasing</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Change the current working directory to the project root, then list its contents.&quot;</td>
+<td>✅ Spec-accurate (POSIX/PowerShell terms)</td>
+</tr>
+<tr>
+<td>&quot;Move the shell into the project folder, then print what's inside.&quot;</td>
+<td>✅ Design-system / role-based</td>
+</tr>
+<tr>
+<td>&quot;Park the terminal in our project, then peek to confirm we're in the right place.&quot;</td>
+<td>✅ Viewer-friendly metaphor</td>
+</tr>
+<tr>
+<td>&quot;Open the folder in the terminal.&quot;</td>
+<td>⚠️ Loose — <code>cd</code> doesn't <em>open</em> anything; it just changes a variable the shell tracks.</td>
+</tr>
+<tr>
+<td>&quot;Navigate to the directory.&quot;</td>
+<td>⚠️ Common but vague — viewers may think it opens File Explorer.</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<blockquote>
+<p>Note: <code>cd</code> and <code>dir</code> are <em>shell</em> concepts, not OS-level file operations. Nothing on disk changes — only the shell's internal <code>$PWD</code> pointer is updated and re-read.</p>
+</blockquote>
+<ul>
+<li>
+<p><strong>Side note (terminology snapshot):</strong></p>
+</li>
+<li>
+<p>Anatomy Breakdown, Terminology Reference Table/tabular</p>
+<p><strong>Shell (PowerShell / cmd)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Correct name</th>
+<th>Wrong/loose names to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cd</code></td>
+<td><strong>Built-in command</strong> (PowerShell alias for the <code>Set-Location</code> cmdlet; built-in in <code>cmd.exe</code>)</td>
+<td>&quot;cd function&quot; ⚠️, &quot;navigation tool&quot; ⚠️</td>
+</tr>
+<tr>
+<td><code>C:</code></td>
+<td><strong>Drive letter</strong> (Windows volume designator)</td>
+<td>&quot;root&quot; ⚠️ — root is <code>C:\</code>, not <code>C:</code></td>
+</tr>
+<tr>
+<td><code>\</code> (between segments)</td>
+<td><strong>Path separator</strong> (Windows-style backslash)</td>
+<td>&quot;slash&quot; ⚠️</td>
+</tr>
+<tr>
+<td><code>program__exe</code>, <code>github-install</code></td>
+<td><strong>Path segments</strong> (directory names)</td>
+<td>&quot;subfolders&quot; ⚠️ (technically correct but imprecise on camera)</td>
+</tr>
+<tr>
+<td><code>C:\program__exe\github-install\</code></td>
+<td><strong>Absolute path</strong> (fully qualified path starting from a drive letter)</td>
+<td>&quot;full link&quot; ⚠️, &quot;URL&quot; ⚠️</td>
+</tr>
+<tr>
+<td>trailing <code>\</code></td>
+<td><strong>Trailing path separator</strong> — optional marker indicating the target is a directory</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(space between <code>cd</code> and path)</td>
+<td><strong>Argument separator</strong> (command-line token boundary)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>C:\program__exe\github-install\</code> (as passed to <code>cd</code>)</td>
+<td><strong>Command argument</strong> (positional argument to the <code>cd</code> command)</td>
+<td>&quot;parameter&quot; ⚠️ — <em>parameter</em> is the definition-site name; <em>argument</em> is the call-site name</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td><strong>Built-in command</strong> in <code>cmd.exe</code>; <strong>alias</strong> for <code>Get-ChildItem</code> <strong>cmdlet</strong> in PowerShell</td>
+<td>&quot;dir function&quot; ⚠️, &quot;list tool&quot; ⚠️</td>
+</tr>
+<tr>
+<td>newline between <code>cd ...</code> and <code>dir</code></td>
+<td><strong>Command terminator</strong> (statement separator in shell grammar)</td>
+<td>&quot;line break&quot; ⚠️ (correct in editor terms, wrong in shell-grammar terms)</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ul>
+<p>Expected: you should see the existing <code>1-tools-and-scaffold-transcript.md</code> and <code>2-git-and-github-setup-transcript.md</code> files. We are now standing in the project root.</p>
+<p><strong>Side note (terminology):</strong> <em>Project root</em> is the top-level folder where <code>package.json</code> will live. By choosing <code>github-install/</code> as our root, the transcripts become in-repo documentation rather than sibling files.</p>
+<p><strong>Side note (alternative):</strong> If you ever prefer a strict separation between teaching docs and code, run <code>mkdir portfolio_rebuild &amp;&amp; cd portfolio_rebuild</code> instead and run every remaining command from there. We are skipping that nesting on purpose to keep the beginner flow flat.</p>
+<p>Research terms</p>
+<ul>
+<li><code>project root directory</code> — main folder where project files and config are stored.</li>
+<li><code>working directory in terminal</code> — current folder where terminal commands execute.</li>
+<li><code>source folder convention</code> — standard <code>src</code>-based project organization pattern.</li>
+<li><code>monorepo vs flat repo</code> — keeping docs and code at the same level vs nested.</li>
+</ul>
+<h3 id="022---040-i-do--initialize-project-and-scripts">[0:22 - 0:40] I Do — Initialize project and scripts</h3>
+<pre><code class="language-bash">npm init -y
+npm pkg <span class="hljs-built_in">set</span> name=<span class="hljs-string">&quot;github-install&quot;</span> private=<span class="hljs-literal">true</span>
+npm pkg <span class="hljs-built_in">set</span> scripts.start=<span class="hljs-string">&quot;parcel index.html --open&quot;</span>
+npm pkg <span class="hljs-built_in">set</span> scripts.build=<span class="hljs-string">&quot;parcel build index.html&quot;</span>
+</code></pre>
+<hr>
+<blockquote>
+<p>📖 Expand It — <code>npm init -y</code></p>
+</blockquote>
+<ul>
+<li>
+<p><code>npm init -y</code></p>
+<ul>
+<li>
+<p><strong>How it works:</strong> <code>npm init</code> is the <strong>npm CLI</strong> subcommand that scaffolds a new <code>package.json</code> file in the current working directory. The <code>-y</code> flag (short for <code>--yes</code>) accepts every default answer instead of running the interactive Q&amp;A prompt (name, version, description, entry point, license, etc.). The result is a minimal valid <code>package.json</code> written next to the folder you ran the command in.</p>
+</li>
+<li>
+<p><strong>In <code>1-tools-and-scaffold-transcript.md</code>:</strong></p>
+<pre><code class="language-bash">npm init -y   <span class="hljs-comment"># write a default package.json into the current working directory, no prompts</span>
+</code></pre>
+<p>Generated file (abbreviated):</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;github-install&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;main&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;index.js&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;scripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;test&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;keywords&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ISC&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</li>
+<li>
+<p><strong>Used like this on the terminal session:</strong> The very next three beats (<code>npm pkg set name=...</code>, <code>npm pkg set scripts.start=...</code>, <code>npm pkg set scripts.build=...</code>) all <em>mutate</em> the file that <code>npm init -y</code> just created. After those four commands, every subsequent <code>npm install</code> reads <code>package.json</code> to know where to record dependencies under <code>&quot;dependencies&quot;</code> or <code>&quot;devDependencies&quot;</code>.</p>
+</li>
+<li>
+<p><strong>Why (this choice)?</strong> The interactive <code>npm init</code> prompt is fine for an exploratory project, but on camera it produces 10+ keystrokes of dead air per beat. <code>-y</code> collapses that into a single command so the viewer sees instant output, and we then overwrite the fields we actually care about (<code>name</code>, <code>scripts.start</code>, <code>scripts.build</code>) with deterministic <code>npm pkg set</code> calls. This pattern — <em>seed with defaults, then surgically set fields</em> — is also more script-friendly than piping answers into the interactive prompt.</p>
+</li>
+<li>
+<p><strong>Side note (terminology):</strong> <code>npm init -y</code> writes <code>package.json</code> only. It does NOT create <code>node_modules/</code> or <code>package-lock.json</code>. Those appear on the first <code>npm install</code>.</p>
+</li>
+<li>
+<p><strong>Side note (defaults):</strong> The default <code>&quot;name&quot;</code> field is derived from the folder name (<code>github-install</code>). That's why we still run <code>npm pkg set name=...</code> immediately after — to lock it explicitly so renaming the folder later doesn't silently change the package identity.</p>
+</li>
+<li>
+<p><strong>Side note (placement):</strong> This beat must run <em>inside</em> the folder you intend to be the project root (verified by the previous <code>cd</code> + <code>dir</code> beat). Running <code>npm init -y</code> from the wrong directory creates an orphan <code>package.json</code> that npm will happily use forever.</p>
+</li>
+<li>
+<p><strong>Phrasing on camera (<code>npm init -y</code>):</strong></p>
+</li>
+<li>
+<p>Phrasing Verdict, Matrix Best Practices Table</p>
+<table>
+<thead>
+<tr>
+<th>Phrasing</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Run the npm <code>init</code> subcommand with the <code>--yes</code> flag to generate a default <code>package.json</code>.&quot;</td>
+<td>✅ Spec-accurate (npm CLI docs term)</td>
+</tr>
+<tr>
+<td>&quot;Initialize this folder as an npm package using all defaults.&quot;</td>
+<td>✅ Design-system / role-based</td>
+</tr>
+<tr>
+<td>&quot;Stamp a starter <code>package.json</code> into the folder so npm knows this is a project.&quot;</td>
+<td>✅ Viewer-friendly metaphor</td>
+</tr>
+<tr>
+<td>&quot;Install npm.&quot;</td>
+<td>⚠️ Wrong — <code>npm</code> is already installed with Node; this command only creates a manifest file.</td>
+</tr>
+<tr>
+<td>&quot;Create the project.&quot;</td>
+<td>⚠️ Vague — no folders, code, or dependencies are created; only <code>package.json</code>.</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<blockquote>
+<p>Note: <code>npm init -y</code> is <em>manifest creation</em>, not <em>installation</em>. No network call happens, no packages are downloaded. Confusing this with <code>npm install</code> is the most common beginner mistake on this beat.</p>
+</blockquote>
+<ul>
+<li>
+<p><strong>Side note (terminology snapshot):</strong></p>
+</li>
+<li>
+<p>Anatomy Breakdown, Terminology Reference Table/tabular</p>
+<p><strong>Shell / npm CLI</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Correct name</th>
+<th>Wrong/loose names to avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm</code></td>
+<td><strong>CLI executable</strong> (the Node Package Manager command-line tool, distributed with Node.js)</td>
+<td>&quot;npm tool&quot; ⚠️ (acceptable but imprecise), &quot;package manager app&quot; ⚠️</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td><strong>Subcommand</strong> (positional argument that selects which npm operation to run)</td>
+<td>&quot;command&quot; ⚠️ — <code>npm</code> is the command; <code>init</code> is the subcommand</td>
+</tr>
+<tr>
+<td><code>-y</code></td>
+<td><strong>Short option</strong> / <strong>short flag</strong> (single-dash, single-letter form of <code>--yes</code>)</td>
+<td>&quot;argument&quot; ⚠️ — flags and positional arguments are distinct token classes</td>
+</tr>
+<tr>
+<td><code>--yes</code></td>
+<td><strong>Long option</strong> / <strong>long flag</strong> (the canonical form <code>-y</code> expands to)</td>
+<td>&quot;switch&quot; ⚠️ (Windows term, not npm spec term)</td>
+</tr>
+<tr>
+<td>(space between <code>init</code> and <code>-y</code>)</td>
+<td><strong>Argument separator</strong> (command-line token boundary)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>package.json</code> (implicit output)</td>
+<td><strong>Package manifest</strong> (the file npm reads for project metadata and scripts)</td>
+<td>&quot;config file&quot; ⚠️ (too generic — <code>.prettierrc</code> is also a config file)</td>
+</tr>
+<tr>
+<td>folder name → default <code>&quot;name&quot;</code> field</td>
+<td><strong>Package name inference</strong> (npm derives a default <code>name</code> from the basename of <code>$PWD</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>exit code <code>0</code> (after success)</td>
+<td><strong>Process exit status</strong> (POSIX convention: <code>0</code> = success, non-zero = failure)</td>
+<td>&quot;return value&quot; ⚠️ — that's a JS term, not a process-level term</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Side note (terminology):</strong> A script in <code>package.json</code> is a named command alias; <code>npm run start</code> executes the value of <code>scripts.start</code>.</p>
+<ul>
+<li><strong>Why use it:</strong> It creates clean, short aliases for complex build pipelines or development servers so you (and other developers on your project) don't have to re-type long terminal strings.</li>
+</ul>
+<h4 id="2-npx-package-executable-runner">2. <code>npx</code> (Package Executable Runner)</h4>
+<p>Introduced with npm 5.2+, <code>npx</code> is a tool designed to <strong>execute</strong> CLI binaries directly. It checks your local <code>node_modules/.bin/</code> folder first, and if it doesn't find the tool there, it fetches it from the npm registry, runs it, and throws it away.</p>
+<ul>
+<li><strong>Example 1 (Local execution):</strong> Instead of typing <code>./node_modules/.bin/parcel index.html</code>, you can just type <code>npx parcel index.html</code>.</li>
+<li><strong>Example 2 (One-off execution):</strong> If you want to spin up a quick local file server without installing anything permanent, you can run <code>npx http-server</code>. It downloads it into a temporary cache, boots up, and leaves no footprint on your machine afterward.</li>
+<li><strong>Why use it:</strong> Great for boilerplate generators (like <code>npx create-react-app</code>) or testing tools you don't want permanently installed globally or locally.</li>
+</ul>
+<hr>
+<h3 id="npm-run-vs-npx">npm run vs npx</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Feature</th>
+<th style="text-align:left"><code>npm run</code></th>
+<th style="text-align:left"><code>npx</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Primary Job</strong></td>
+<td style="text-align:left">Runs aliases defined in <code>package.json</code></td>
+<td style="text-align:left">Executes an npm package binary directly</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Requires <code>package.json</code>?</strong></td>
+<td style="text-align:left"><strong>Yes</strong> (fails if the script key doesn't exist)</td>
+<td style="text-align:left"><strong>No</strong> (can run anywhere in any folder)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Handles missing packages?</strong></td>
+<td style="text-align:left">No, it will fail if the script calls an uninstalled tool</td>
+<td style="text-align:left"><strong>Yes</strong>, it will temporarily download it to run</td>
+</tr>
+</tbody>
+</table>
+<p>Research terms</p>
+<ul>
+<li><code>npm scripts package.json</code> — command aliases defined in the scripts object.</li>
+<li><code>npm run vs npx</code> — difference between running scripts and package binaries.</li>
+<li><code>package.json fields explained</code> — purpose of name, private, scripts, dependencies.</li>
+</ul>
+<h3 id="040---056-i-do--install-runtime-packages">[0:40 - 0:56] I Do — Install runtime packages</h3>
+<pre><code class="language-bash">npm install gsap swiper three
+</code></pre>
+<h3 id="056---114-i-do--install-devbuild-packages">[0:56 - 1:14] I Do — Install dev/build packages</h3>
+<pre><code class="language-bash">npm install -D parcel @parcel/transformer-sass @parcel/packager-raw-url @parcel/transformer-webmanifest @swc/core @swc/helpers @swc/wasm baseline-browser-mapping
+</code></pre>
+<h3 id="114---134-i-do--configure-prettier-required-formatting-baseline">[1:14 - 1:34] I Do — Configure Prettier (required formatting baseline)</h3>
+<pre><code class="language-bash">npm install -D prettier
+</code></pre>
+<p>Create <code>.prettierrc</code>:</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;semi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">true</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;singleQuote&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">false</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;printWidth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">100</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tabWidth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;trailingComma&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;es5&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>Create <code>.prettierignore</code>:</p>
+<pre><code class="language-txt">.parcel-cache
+dist
+node_modules
+*.html
+</code></pre>
+<blockquote>
+<p>Note: We add <code>*.html</code> so Prettier leaves the rendered transcript export (<code>2-git-and-github-setup-transcript.html</code>) untouched.</p>
+</blockquote>
+<p>Create <code>.vscode/settings.json</code>:</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;editor.defaultFormatter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;esbenp.prettier-vscode&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;editor.formatOnSave&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">true</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p><strong>Side note (terminology):</strong> Prettier is an opinionated formatter. It standardizes style automatically so your team and future self avoid format drift.</p>
+<p>Research terms</p>
+<ul>
+<li><code>opinionated code formatter</code> — formatter with fixed style rules and minimal bike-shedding.</li>
+<li><code>format on save vscode</code> — automatic formatting when files are saved.</li>
+<li><code>prettierignore explained</code> — patterns that Prettier should skip.</li>
+</ul>
+<h3 id="134---156-i-do--create-starter-foldersfiles">[1:34 - 1:56] I Do — Create starter folders/files</h3>
+<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> src
+<span class="hljs-built_in">mkdir</span> src\assets
+<span class="hljs-built_in">mkdir</span> src\assets\js
+<span class="hljs-built_in">mkdir</span> src\assets\styles
+<span class="hljs-built_in">mkdir</span> src\assets\images
+<span class="hljs-built_in">mkdir</span> src\assets\favicons
+<span class="hljs-built_in">mkdir</span> src\assets\fonts
+<span class="hljs-built_in">mkdir</span> src\assets\icons
+</code></pre>
+<p>Create <code>index.html</code> (at the project root, next to the transcript <code>.md</code> files):</p>
+<pre><code class="language-html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span> /&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>github-install scaffold<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;./src/assets/js/boot.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;app&quot;</span>&gt;</span>github-install scaffold is live<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
+</code></pre>
+<p>Create <code>src/assets/js/boot.js</code>:</p>
+<pre><code class="language-js"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;./app.js&quot;</span>;
+</code></pre>
+<p>Create <code>src/assets/js/app.js</code>:</p>
+<pre><code class="language-js"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;../styles/reset.scss&quot;</span>;
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;app loaded&quot;</span>);
+</code></pre>
+<p>Create <code>src/assets/styles/reset.scss</code>:</p>
+<pre><code class="language-scss"><span class="hljs-variable">$bg</span>: <span class="hljs-number">#0e1116</span>;
+
+<span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-variable">$bg</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+  <span class="hljs-attribute">font-family</span>: system-ui, sans-serif;
+}
+</code></pre>
+<h3 id="156---210-i-do--run-scaffold">[1:56 - 2:10] I Do — Run scaffold</h3>
+<pre><code class="language-bash">npm run start
+</code></pre>
+<p>Expected: Parcel opens the browser and shows &quot;github-install scaffold is live&quot;.</p>
+<p><strong>Verification — what the root should now contain:</strong></p>
+<pre><code class="language-text">github-install/
+├── 1-tools-and-scaffold-transcript.md
+├── 2-git-and-github-setup-transcript.md
+├── 2-git-and-github-setup-transcript.html
+├── .prettierrc
+├── .prettierignore
+├── .vscode/
+│   └── settings.json
+├── package.json
+├── package-lock.json
+├── node_modules/        # generated, will be git-ignored
+├── .parcel-cache/       # generated, will be git-ignored
+├── dist/                # generated, will be git-ignored
+├── index.html
+└── src/
+    └── assets/
+        ├── js/
+        │   ├── boot.js
+        │   └── app.js
+        ├── styles/
+        │   └── reset.scss
+        ├── images/
+        ├── favicons/
+        ├── fonts/
+        └── icons/
+</code></pre>
+<hr>
+<h2 id="on-screen-text-overlays-one-per-beat">On-Screen Text Overlays (one per beat)</h2>
+<ol>
+<li>&quot;Use existing folder: <code>github-install</code> as project root&quot;</li>
+<li>&quot;Initialize <code>package.json</code>&quot;</li>
+<li>&quot;Add Parcel scripts&quot;</li>
+<li>&quot;Install runtime deps&quot;</li>
+<li>&quot;Install dev deps&quot;</li>
+<li>&quot;Install and configure Prettier&quot;</li>
+<li>&quot;Enable format on save in VS Code&quot;</li>
+<li>&quot;Create src/assets structure&quot;</li>
+<li>&quot;Create <code>index.html</code>, <code>boot.js</code>, <code>app.js</code>, <code>reset.scss</code>&quot;</li>
+<li>&quot;Run <code>npm run start</code>&quot;</li>
+</ol>
+<hr>
+<h2 id="key-concepts-one-liners">Key Concepts (one-liners)</h2>
+<ul>
+<li><strong>Scaffold</strong> — initial folder/file skeleton for a project.</li>
+<li><strong>Runtime dependencies</strong> — packages used by app code in the browser.</li>
+<li><strong>Dev dependencies</strong> — packages used for build tooling.</li>
+<li><strong>Prettier</strong> — formatter that enforces consistent code style automatically.</li>
+<li><strong>Parcel</strong> — bundler/dev server used in this project.</li>
+<li><strong>Sass transformer</strong> — enables <code>.scss</code> compilation in Parcel.</li>
+</ul>
+<hr>
+<h2 id="learnable-terms">Learnable Terms</h2>
+<ul>
+<li><strong>Project root</strong> — top-level folder for the app and its configuration files.</li>
+<li><strong>Scaffolding</strong> — creating the initial folder and file structure.</li>
+<li><strong>Runtime dependency</strong> — package required by app code in production/runtime.</li>
+<li><strong>Dev dependency</strong> — package used for tooling during development/build.</li>
+<li><strong>Bundler</strong> — tool that processes and outputs optimized frontend assets.</li>
+<li><strong>Entry file</strong> — starting file loaded first to bootstrap app behavior.</li>
+<li><strong>Build pipeline</strong> — sequence of tools that transform source into deployable output.</li>
+</ul>
+<hr>
+<h2 id="recording-tips">Recording Tips</h2>
+<ul>
+<li>Keep terminal zoomed in for readability.</li>
+<li>Pause narration during install wait time.</li>
+<li>Show project tree quickly after folder creation.</li>
+<li>End with browser confirmation that scaffold is running.</li>
+</ul>
+<hr>
+<h2 id="prompt-examples-ai-chat">Prompt examples (AI chat)</h2>
+<ul>
+<li>&quot;Review my scaffold commands and tell me if any step is missing for beginners.&quot;</li>
+<li>&quot;Convert this scaffold flow into a shorter 60-second version for recap.&quot;</li>
+<li>&quot;Give me a verification checklist for npm, Parcel, and Prettier setup.&quot;</li>
+</ul>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>
